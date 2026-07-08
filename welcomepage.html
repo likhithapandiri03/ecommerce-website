@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>welcome page </title>
+  <style>
+    body{
+      background-color: blueviolet;
+    }
+    p{
+      font-size: 80px;
+      font-weight: bolder;
+      color: aquamarine;
+      text-align: center;
+      margin-top: 300px;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+  
+    .welcome-page{
+      animation: movejump 1s infinite ease-in-out;
+    }
+    @keyframes movejump {
+      0% {transform:translateY(0);}
+      50% {transform:translateY(-30px);}
+      100%{transform:translateY(0);}
+    }
+  </style>
+</head>
+
+
+<body>
+  <p class="welcome-page">Welcome to ZoomBasket</p>
+  <script>
+    setTimeout(function(){
+      window.location.href = "productspage.html";
+    }, 3000); 
+  </script>
+  
+</body>
+</html>

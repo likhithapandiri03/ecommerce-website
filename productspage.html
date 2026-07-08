@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FlashKart</title>
+
+  <style>
+    body {
+       background:rgb(14, 101, 167);
+
+    }
+
+    h1 {
+      background: linear-gradient(rgb(234, 101, 123));
+      color: white;
+      padding: 18px;
+      margin: 0;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .moving {
+      display: block;
+      white-space: nowrap;
+      color: #fff;
+      font-size: 26px;
+      font-weight: bold;
+      animation: moveRight 8s linear infinite;
+      margin: 10px 0;
+      padding-left: 10px;
+    }
+
+    @keyframes moveRight {
+      0% { transform: translateX(-100%); }
+      50% { transform: translateX(100%); }
+      
+    }
+
+    .container {
+      padding: 15px;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: 30px;
+      border: none;
+      font-size: 16px;
+      outline: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .search-box button {
+      padding: 13px 22px;
+      border-radius: 30px;
+      border: none;
+      background: linear-gradient(135deg, #e90ab5, #e1a97e);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .search-box button:hover {
+      transform: scale(1.05);
+    }
+    .products {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .product1,
+    .product2,
+    .product3,
+    .product4,
+    .product5,
+    .product6,
+    .product7,
+    .product8,
+    .product9,
+    .product10,
+    .product11{
+      background-color: white;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transition: transform 0.3s;
+    }
+
+    .product1:hover,
+    .product2:hover,
+    .product3:hover,
+    .product4:hover,
+    .product5:hover, 
+    .product6:hover,
+    .product7:hover,
+    .product8:hover,
+    .product9:hover,
+    .product10:hover,
+    .product11:hover{
+      transform: translateY(-12px);
+    }
+
+    .product1{ width:160px;}
+    .product2{ width:180px;}
+    .product3{ width:160px;}
+    .product4{width:160px;}
+    .product5{width:160px;}
+    .product6{width:170px;}
+    .product7{width:170px;}
+    .product8{width:170px;}
+    .product9{width:170px;}
+    .product10{width:170px;}
+    .product11{width:170px;}
+    
+
+    .product1 img, 
+    .product2 img,
+    .product3 img,
+    .product4 img,
+    .product5 img,
+    .product6 img,
+    .product7 img,
+    .product8 img,
+    .product9 img,
+    .product10 img,
+    .product11 img{
+      width:160px;
+      height: 130px;
+      border-radius: 10px;
+
+    }
+
+    .price {
+      font-weight: bolder;
+      color: rgb(234, 101, 123);
+      margin: 8px ;
+    }
+
+    .ADD {
+      border: none;
+      background: linear-gradient(rgb(223, 54, 116));
+      color: white;
+      padding-left: 15px;
+      padding-bottom: 7px;
+      padding-right: 15px;
+      padding-top: 7px;
+      text-align: center;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 4px 4px 8px black;
+      margin-left: 8px;
+    }
+    .cart-box {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    background: linear-gradient(135deg, #6bec85, #07f13e);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+   }
+
+   .cart-box:hover {
+   transform: scale(1.08);
+   }
+
+   .count {
+    background: white;
+    color: #66d5eb;
+   padding: 3px 8px;
+   border-radius: 50%;
+    margin-left: 6px;
+   }
+
+    
+  </style>
+</head>
+
+<body>
+
+  <h1> WELCOME TO FLASHKART</h1>
+  <div class="cart-box" onclick="goToCart()">
+  🛍️ Cart <span class="count" id="cartCount">0</span>
+ </div>
+
+  <div class="moving">
+
+    🎉FlashKart Budget Blast Sale 🎉
+
+  </div>
+
+  <div class="container">
+
+    
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="🔍 Search food, snacks & drinks">
+      <button onclick="searchProduct()">Search</button>
+    </div>
+
+    <div class="products">
+
+      <div class="product1">
+        <img src="https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,metadata=none,w=1080/da/cms-assets/cms/product/6fdde831-460f-48dd-9aaa-e0c4efa139ac.png">
+        <p>Havmor chocolate ice cream cake 500ml </p>
+        <p class="price">₹279</p>
+        <button class="ADD" onclick="addToCart('Havmor chocolate ice cream cake 500ml',279)"> ADD TO CART</button>
+      </div>
+
+      <div class="product2">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb6nKT6I0_WEtNEc3mjj4uLUlhb33-YxUlZQ&s">
+        <p>Kinder joy Harry Potter</p>
+        <p class="price">₹350</p>
+        <button class="ADD" onclick="addToCart('Kinder joy Harry Potter',350)"> ADD TO CART</button>
+
+      </div>
+
+      <div class="product3">
+        <img src="https://tiimg.tistatic.com/fp/1/007/456/potato-chips-with-original-style-red-chilli-sprinkled-27-5g-313.jpg">
+        <p>Bingo! Original Style Chilli Sprinkled 90g/85g(Pack of 3)</p>
+        <p class="price">₹150</p>
+        <button class="ADD" onclick="addToCart('Bingo! Original style chilli sprinkled 90kg/85kg (pack of 3)',150)">ADD TO  CART</button>
+      </div>
+       <div class="product4">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvCw0zTuKegKch_yvavYjTWVDlhbjMoLSt4A&s">
+        <p>Cadbury Dairy Milk Silk Heart Blush Valentines Day Chocolate Bar, 250 g</p>
+        <p class="price">₹300</p>
+        <button class="ADD" onclick="addToCart('Cadbury dairy milk silk heart blush valentines Day chocolate Bar,250g',350)">ADD TO CART</button>
+
+        
+      </div>
+       <div class="product5">
+        <img src="https://media.istockphoto.com/id/458696609/photo/kit-kat-nestle-chocolate-bars.jpg?s=612x612&w=0&k=20&c=tMpwNk4GTYS5tgBQPY-w0ZOwFMTF41Csonuivxoyv48=">
+        <p>kitkat chocolate</p>
+        <p class="price">₹150</p><br>
+        <button class="ADD" onclick="addToCart('Kitkat chocolate',350)">ADD TO CART</button>
+      </div>
+      <div class="product6">
+       <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQGutge8G3en6wHRGcHE_M5fPwxApk1o4tYE6r91V138CuPq4XZ5dBxmPfos1R_DhPutrlYdMsRkHHmSSRttuSQo-kKWClvCdzebDemsi_Hr0AQj-rVk6ZiqLiTow5JoSyyqQeRkA&usqp=CAc">
+       <p>Yogabar 100% Rolled Oats 1 kg Pouch </p>
+       <p class="price">₹199</p><br>
+       <button class="ADD" onclick="addToCart('Yogabar 100% Rolled Oats 1 kg pouch',150)">ADD TO CART</button>
+      </div>
+      <div class="product7">
+        <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcR-HWD3U-0fVu4ZIma3PYQeeVLZvSwhpuoiAJGN2jV0MuSjxROD_Nz36B_laKCXFrRMa3XMA4s91ugwGzMFzXPIuahLxdaPAdb3MsSysfCzDsQFMaCotcKgp1vYEFIgizLGlgl-Zy7VVw&usqp=CAc">
+        <p>OnePlus Nord Buds 2r True Wireless in Ear Earbuds with 12.4mm Drivers (Deep Grey)</p>
+        <p class="price">₹1749</p>
+       <button class="ADD" onclick="addToCart('OnePlus Nord Buds 2r True Wireless in Ear Earbuds with 12.4mm Drivers(Deep Grey)',150)">ADD TO CART </button>
+      </div>
+      <div class="product8">
+        <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcREexo8ovWWAQyTDRol890_XGhmc0W69xz3qLqdf756k6E3wrg_U1V3qzzh0RarMMZxCE3xrbv2HsyYUdjJK4iNAuDTuqDC">
+        <p>pizza regular cheese(veg)</p>
+        <p class="price">₹89</p>
+        <button class="ADD" onclick="addToCart('pizza regular cheese(veg)',150)">ADD TO CART</button>
+      </div>
+      <div class="product9">
+        <img src="https://m.media-amazon.com/images/I/71uGU7evScL.jpg">
+        <p>kurkure masala munch</p>
+        <p class="price">₹24</p>
+        <button class="ADD" onclick="addToCart('kurkure masala munch',150)">ADD TO CART</button>
+      </div>
+      <div class="product10">
+        <img src="https://flowercakengifts.com/product-images/1655211337-1651041307-1647240826-half-kg-amusing-chocolate-cake.jpg">
+        <p>1kg chocolate cool cake </p>
+        <p class="price">₹599</p>
+        <button class="ADD" onclick="addToCart('1kg chocolate cool cake',150)">ADD TO CART</button>
+      </div>
+      <div class="product11">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz5B-q_XmI_oedZWBn8S5_OKyBpslmLgNmdg&s">
+        <p>eggs packs of 30</p>
+        <p class="price">₹149</p>
+        <button class="ADD" onclick="addToCart('eggs pack of 30',150)">ADD TO CART</button>
+        
+      </div> 
+    </div>
+  </div>
+  <script>
+function searchProduct() {
+  let input = document.getElementById("searchInput").value.toLowerCase();
+  let products = document.querySelectorAll(".products > div");
+
+  products.forEach(function(product) {
+    let text = product.innerText.toLowerCase();
+    
+    if (text.includes(input)) {
+      product.style.display = "block";
+    } else {
+      product.style.display = "none";
+    }
+  });
+}
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(name, price) {
+
+  cart.push({name: name, price: price});
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  document.getElementById("cartCount").innerText = cart.length;
+
+  alert(name + " added to cart!");
+}
+
+function goToCart(){
+  window.location.href ="cart.html";
+}
+
+function updateCartCount(){
+  document.getElementById("cartCount").innerText = cart.length;
+}
+
+updateCartCount();
+
+</script>
+  
+
+
+</body>
+</html>

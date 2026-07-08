@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>login page</title>
+
+  <style>
+    body {
+     background-color: rgb(200, 116, 236);
+    }
+
+    .container{
+      width: 450px;
+      height: 400px;
+      padding: 10px;
+      margin-top: 125px;
+      background-color: white;
+      border-radius: 15px;
+      margin-left: 550px;
+      box-shadow: 5px 5px 15px black;
+    }
+
+    h1 {
+      color: rgb(61, 53, 212);
+      text-align: center;
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+
+    input {
+      padding: 12px;
+      height: 10px;
+      width: 350px;
+      margin-left: 35px;
+      margin-bottom: 3px;
+      text-align: left;
+    }
+
+    p {
+      margin-left: 35px;
+      font-weight: bolder;
+      font-size: medium;
+      margin-bottom: 8px;
+      margin-top: 8px;
+    }
+
+    .Continue {
+     margin-left: 163px;
+     padding: 15px 40px;
+     margin-top: 40px;
+     border-radius: 8px;
+     background-color: rgb(25, 78, 212);
+     border: none;
+     font-size: medium;
+     color: white;
+     cursor: pointer;
+    }
+
+    .forgot-password {
+      margin-left: 200px;
+      color: rgb(38, 55, 237);
+    }
+
+    .sign {
+      color: rgb(25, 78, 212);
+      margin-left: 12px;
+    }
+
+    .sign-up {
+      margin-top: 40px;
+      margin-left: 110px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>Login</h1>
+
+    <form onsubmit="return ContinueCheck()">
+
+      <p>Email</p>
+      <input type="text" id="email"><br>
+
+      <p>Password <span class="forgot-password">forgot password</span></p>
+      <input type="password" id="password"><br>
+
+      <button class="Continue" type="submit">Continue</button>
+
+    </form>
+
+    <p class="sign-up"> Don't have an account? <span class="sign">Sign Up</span></p>
+
+  </div>
+
+  <script>
+    function ContinueCheck() {
+      var email = document.getElementById("email").value.trim();
+      var password = document.getElementById("password").value.trim();
+
+      if (email === "") {
+          alert("Please enter your email");
+          return false;
+      }
+
+      var emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+          alert("Please enter a valid email");
+          return false;
+      }
+
+      if (password === "") {
+          alert("Please enter your password");
+          return false;
+      }
+
+      alert("Login Successful ✅");
+      window.location.href = "welcomepage.html";
+      return false;
+    }
+  </script>
+
+</body>
+</html>
